@@ -5,6 +5,12 @@ All notable changes to the Constellation Index GitHub Action will be documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- The action now installs TypeScript 6 for the TypeScript language server instead of the latest version. TypeScript 7 doesn't include `lib/tsserver.js`, the file `typescript-language-server` needs, so TypeScript and JavaScript enrichment could fail to start.
+
 ## [1.2.4] - 2026-10-01
 
 ### Fixed
