@@ -219,7 +219,9 @@ runs:
     - name: Install LSP servers for enrichment
       if: steps.manual_trigger.outputs.should_index == 'true' || steps.diff_check.outputs.should_index == 'true'
       shell: bash
-      run: npm install -g typescript-language-server typescript pyright --silent --no-fund --no-audit 2>/dev/null
+      # Stay on TypeScript 6: TypeScript 7 doesn't include lib/tsserver.js, which
+      # typescript-language-server needs to start.
+      run: npm install -g typescript-language-server typescript@6 pyright --silent --no-fund --no-audit 2>/dev/null
 
     - name: Run Constellation Index
       id: index
